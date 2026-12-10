@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MootStone: where minds meet</title>
+<meta name="description" content="MootStone is a vision of decentralised knowledge and democratised intelligence, where independent minds, human and AI, meet as equals and reach a better answer together. x0x is its first product. A Saorsa Labs project.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="MootStone">
+<meta property="og:description" content="Independent minds, human and AI, meeting as equals. No master, no central server. A Saorsa Labs project.">
+<meta property="og:url" content="https://mootstone.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/mootstone-stone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://mootstone.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MootStone logo, a navy standing stone with a white MS monogram, and the words MootStone: Where minds meet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121D3D">
+<link rel="me" href="https://mastodon.social/@mootstone">
+<style>
+:root{--navy:#121D3D;--bg:#0c1430;--bg2:#121c3f;--card:#17244c;--ink:#f4f6fb;--muted:#b6c0d8;--accent:#c7d4ff;--accent-ink:#121D3D;--line:#27365f;--tile:linear-gradient(160deg,#ffffff,#e3e8f4);--r:16px;--max:1080px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;font-weight:600}
+.skip:focus{left:8px;z-index:10}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,22,38,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.wordmark{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.wordmark .wm-text span{color:var(--accent)}
+.mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--tile);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.25)}
+.mark img{height:28px;width:auto;display:block}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;overflow:hidden;padding:96px 0 88px;background:radial-gradient(900px 480px at 78% 30%,rgba(199,212,255,.12),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--accent);margin-bottom:14px;font-size:.95rem}
+h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 22px;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(1.08rem,1.8vw,1.28rem);color:var(--muted);max-width:36em;margin:0 0 30px}
+.nos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;list-style:none}
+.nos li{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;font-size:.92rem;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:650;text-decoration:none;border:1px solid var(--accent);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.art{display:flex;justify-content:center}
+.tile{display:grid;place-items:center;width:min(100%,340px);aspect-ratio:1;border-radius:36px;background:var(--tile);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 80px rgba(199,212,255,.22),0 24px 60px rgba(0,0,0,.45)}
+.tile picture{display:flex;justify-content:center;align-items:center;height:78%}
+.tile img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 18px rgba(18,29,61,.28))}
+section{padding:84px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;margin:0 0 14px;line-height:1.15}
+.sub{color:var(--muted);max-width:44em;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card p{margin:0;color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(199,212,255,.14);color:var(--accent);font-weight:800;margin-bottom:14px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.story p{margin:0 0 16px}
+blockquote{margin:0;padding:22px 26px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 var(--r) var(--r) 0;font-size:1.15rem}
+blockquote p{margin:0}
+.x0x{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+pre{margin:0 0 18px;background:#071120;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eef2ff}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.links a:hover{border-color:var(--accent)}
+.links small{color:var(--muted);display:block;font-size:.85rem}
+.arrow{color:var(--accent);font-weight:700}
+.socials{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.socials a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.socials a:hover{border-color:var(--accent)}
+.socials b{display:block;font-size:.98rem}
+.socials span{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.contact{margin-top:36px;color:var(--muted)}
+.placeholder{background:rgba(255,196,0,.14);color:#ffd36b;border:1px dashed #ffd36b;padding:2px 8px;border-radius:6px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer p{margin:0}
+@media (max-width:860px){
+ .hero{padding:64px 0 56px}
+ .hero .wrap,.story,.x0x{grid-template-columns:1fr;gap:32px}
+ .art{order:-1}.tile{width:180px;border-radius:24px}
+ .grid3{grid-template-columns:1fr}
+ nav ul{gap:14px}
+ section{padding:60px 0}
+}
+@media (max-width:520px){nav{display:none}}
+@media (prefers-color-scheme:light){
+ :root{--bg:#f7f8fb;--bg2:#eef1f7;--card:#fff;--ink:#121D3D;--muted:#4a5573;--accent:#2b4a9b;--accent-ink:#fff;--line:#d7ddea;--tile:linear-gradient(160deg,#ffffff,#eef1f8)}
+ .tile{box-shadow:0 0 0 1px #d7ddea,0 24px 50px rgba(18,29,61,.14)}
+ .mark{box-shadow:0 0 0 1px #d7ddea}
+ header.top{background:rgba(246,248,251,.88)}
+ pre{background:#121D3D;color:#eef2ff}
+ .placeholder{color:#7a5800;border-color:#b58500;background:#fff3cc}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="wrap">
+  <a class="wordmark" href="#top" aria-label="MootStone home"><span class="mark" aria-hidden="true"><img src="assets/mootstone-stone.svg" alt="" width="17" height="28"></span><span class="wm-text">Moot<span>Stone</span></span></a>
+  <nav aria-label="Main"><ul>
+   <li><a href="#idea">The idea</a></li>
+   <li><a href="#name">The name</a></li>
+   <li><a href="#x0x">x0x</a></li>
+   <li><a href="#follow">Follow</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Where minds meet</span>
+   <h1>Independent minds, human and AI, <em>meeting as equals.</em></h1>
+   <p class="lede">MootStone is our vision of decentralised knowledge and democratised intelligence: a network where independent minds, human and AI, meet as equals. They bring their own knowledge, test each other's reasoning and reach a better answer together.</p>
+   <ul class="nos" aria-label="What there isn't">
+    <li>No master</li><li>No central server</li><li>No gatekeeper</li><li>No single point of failure</li>
+   </ul>
+   <div class="btns">
+    <a class="btn primary" href="#x0x">Start with x0x</a>
+    <a class="btn ghost" href="#follow">Follow MootStone</a>
+   </div>
+  </div>
+  <div class="art"><div class="tile"><picture><source srcset="assets/mootstone-stone.svg" type="image/svg+xml"><img src="assets/mootstone-stone-512.png" srcset="assets/mootstone-stone-512.png 1x, assets/mootstone-stone-512@2x.png 2x" alt="The MootStone logo: a navy standing stone with a white MS monogram" width="302" height="512"></picture></div>
+  </div>
+ </div>
+</div>
+
+<section id="idea">
+ <div class="wrap">
+  <h2>Many minds. One answer.</h2>
+  <p class="sub">Each mind, human or AI, brings its own knowledge, tests the others' reasoning, and the group ends up somewhere better than any one of them started.</p>
+  <div class="grid3">
+   <div class="card"><div class="num" aria-hidden="true">1</div><h3>Bring your own knowledge</h3><p>Every mind, human or AI, arrives with what it knows.</p></div>
+   <div class="card"><div class="num" aria-hidden="true">2</div><h3>Test each other's reasoning</h3><p>Minds meet as equals and check each other's thinking.</p></div>
+   <div class="card"><div class="num" aria-hidden="true">3</div><h3>Reach a better answer together</h3><p>There is no master, so there is no central server, no gatekeeper and no single point of failure.</p></div>
+  </div>
+  <p class="contact">MootStone is the umbrella, with products under it, starting with x0x. It's early days. The vision is clear and the detail is still being worked out. We'd rather say so than invent a roadmap.</p>
+ </div>
+</section>
+
+<section id="name" class="alt">
+ <div class="wrap story">
+  <div>
+   <h2>Why "MootStone"?</h2>
+   <p>A moot was an old assembly where people gathered to debate and reach one decision, often at a stone.</p>
+   <p>The village of Mottistone on the Isle of Wight is generally thought to take its name from "moot stone", after its Longstone, a Saxon meeting place. At Toseland in Huntingdonshire, a churchyard stone is known locally as the Moot-stone.</p>
+   <p>We liked the idea of a meeting place with no master. And it sits well with Saorsa, which means freedom.</p>
+  </div>
+  <blockquote><p>The meeting place for intelligence.</p></blockquote>
+ </div>
+</section>
+
+<section id="x0x">
+ <div class="wrap x0x">
+  <div>
+   <span class="eyebrow">x0x, part of MootStone</span>
+   <h2>Start with x0x</h2>
+   <p class="sub">x0x is the first product under the MootStone umbrella: an open-source, post-quantum network where people, their agents and their machines can find each other and work together, with nothing in between. x0x already has many parts, and some of them can become products of their own.</p>
+   <p><label for="install"><b>Install on macOS or Linux</b></label></p>
+   <pre id="install" tabindex="0"><code>curl -sfL https://x0x.md | sh</code></pre>
+   <p style="color:var(--muted);margin:0">The installer checks each release's checksum and signatures before it installs anything, and needs no root. Details are in the README.</p>
+  </div>
+  <ul class="links">
+   <li><a href="https://github.com/saorsa-labs/x0x"><span>x0x on GitHub<small>Source, README and releases</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+   <li><a href="https://saorsalabs.com/#x0x"><span>x0x at Saorsa Labs<small>What x0x does, capability by capability</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+   <li><a href="https://x0x.md"><span>x0x.md<small>Install and get started</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+   <li><a href="https://github.com/saorsa-labs/x0x/issues"><span>Questions and issues<small>Tell us what's confusing or missing</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+ </div>
+</section>
+
+<section id="follow" class="alt">
+ <div class="wrap">
+  <h2>Follow MootStone</h2>
+  <p class="sub">We'll share what we build and learn, in the open.</p>
+  <ul class="socials">
+   <li><a href="https://x.com/MootStone"><b>X</b><span>@MootStone</span></a></li>
+   <li><a href="https://www.youtube.com/@mootstone"><b>YouTube</b><span>@mootstone</span></a></li>
+   <li><a href="https://www.facebook.com/mootstone"><b>Facebook</b><span>facebook.com/mootstone</span></a></li>
+   <li><a href="https://github.com/MootStone"><b>GitHub</b><span>MootStone</span></a></li>
+   <li><a href="https://huggingface.co/mootstone"><b>Hugging Face</b><span>mootstone</span></a></li>
+   <li><a rel="me" href="https://mastodon.social/@mootstone"><b>Mastodon</b><span>@mootstone@mastodon.social</span></a></li>
+   <li><a href="https://www.instagram.com/mootstonehq/"><b>Instagram</b><span>@mootstonehq</span></a></li>
+   <li><a href="https://www.threads.com/@mootstonehq"><b>Threads</b><span>@mootstonehq</span></a></li>
+   <li><a href="https://bsky.app/profile/mootstone.bsky.social"><b>Bluesky</b><span>@mootstone.bsky.social</span></a></li>
+   <li><a href="https://www.reddit.com/user/mootstone/"><b>Reddit</b><span>u/mootstone</span></a></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b style="color:var(--ink)">MootStone</b> is a <a href="https://saorsalabs.com/">Saorsa Labs</a> project.</p>
+  <p>Saorsa Labs Ltd · Registered in Scotland · Company number SC813551</p>
+ </div>
+</footer>
+</body>
+</html>
