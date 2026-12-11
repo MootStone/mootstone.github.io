@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://mootstone.com/">
   <link rel="me" href="https://mastodon.social/@mootstone">
 
-  <meta name="theme-color" content="#1D1A26" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F8F5F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#172225" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="light dark">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-serif-4-latin-600.woff2">
-  <link rel="preload" as="image" href="assets/banner-wide.webp" type="image/webp" media="(min-width: 861px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/banner.webp" type="image/webp" media="(max-width: 860px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 861px)" imagesrcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" imagesizes="(min-width: 1240px) 1200px, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(max-width: 860px)" imagesrcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MootStone">
@@ -45,6 +45,7 @@
     "@type": "Organization",
     "name": "MootStone",
     "url": "https://mootstone.com/",
+    "email": "info@mootstone.com",
     "logo": "https://mootstone.com/assets/mootstone-stone-512.png",
     "description": "MootStone is a family of products for decentralised knowledge and democratised intelligence, built by Saorsa Labs. x0x is the first.",
     "parentOrganization": {
@@ -53,21 +54,15 @@
       "url": "https://saorsalabs.com/"
     },
     "sameAs": [
-      "https://x.com/MootStone",
       "https://www.youtube.com/@mootstone",
-      "https://www.facebook.com/mootstone",
-      "https://github.com/MootStone"
+      "https://github.com/MootStone",
+      "https://mastodon.social/@mootstone",
+      "https://bsky.app/profile/mootstone.bsky.social",
+      "https://huggingface.co/mootstone",
+      "https://x.com/MootStone",
+      "https://www.facebook.com/mootstone"
     ]
   }
-  </script>
-
-  <script>
-    {
-      const q = new URLSearchParams(location.search), d = document.documentElement.dataset;
-      const p = q.get('palette'), s = q.get('scheme');
-      if (p && /^p[1-3]$/.test(p)) d.palette = p;
-      if (s === 'light' || s === 'dark') d.scheme = s;
-    }
   </script>
 
   <style>
@@ -81,48 +76,6 @@
 
     :root {
       color-scheme: light dark;
-      --bg: light-dark(#F8F5F1, #1D1A26);
-      --bg-alt: light-dark(#F0EAE5, #242030);
-      --surface: light-dark(#FDFBF9, #2B2638);
-      --surface-hover: light-dark(#F4EFF5, #332D42);
-      --heather-bg: light-dark(#E5DCE6, #292335);
-      --statement-bg: light-dark(#EAE3F0, #2D263C);
-      --scrim: light-dark(#F4EEF2, #1F1B29);
-      --caption-bg: light-dark(#EFE9F2, #252031);
-      --ink: light-dark(#2B2736, #F3EFF5);
-      --muted: light-dark(#4E4A5E, #CBC3D6);
-      --accent: light-dark(#6B437A, #D6B4E8);
-      --accent-hi: light-dark(#523060, #E5CBF2);
-      --btn-bg: light-dark(#643F73, #CCA6E0);
-      --btn-bg-hover: light-dark(#50305E, #DBBBEA);
-      --btn-ink: light-dark(#FAF7F4, #1F1829);
-      --heather: light-dark(#2F6668, #93C7C6);
-      --line: light-dark(#DBD3DC, #3A334A);
-      --line-ui: light-dark(#7A7087, #8E84A3);
-      --focus-ring: light-dark(#2A696B, #93C7C6);
-      --code-bg: light-dark(#ECE6EF, #262133);
-      --code-border: light-dark(#C7BDD0, #4D4463);
-      --code-ink: light-dark(#2B2736, #EFEAF5);
-      --crest-plate: light-dark(#F5F1EC, #EFEAE4);
-      --crest-plate-border: light-dark(#D8CFC7, #4D4463);
-      --shadow-frame-color: light-dark(color-mix(in srgb, #3D314A 16%, transparent), color-mix(in srgb, #0B0912 48%, transparent));
-      --shadow-menu-color: light-dark(color-mix(in srgb, #3D314A 18%, transparent), color-mix(in srgb, #0B0912 42%, transparent));
-      --header-bg: color-mix(in srgb, var(--bg) 90%, transparent);
-      --shadow-frame: 0 20px 48px var(--shadow-frame-color);
-      --shadow-menu: 0 18px 36px var(--shadow-menu-color);
-
-      --font-serif: "Source Serif 4 MS", Georgia, "Times New Roman", serif;
-      --font-serif-italic: Georgia, "Times New Roman", serif;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-
-      --max: 1140px;
-      --hero-max: 1200px;
-      --pad-x: clamp(20px, 4vw, 36px);
-      --section-y: clamp(68px, 8.5vw, 118px);
-    }
-
-    :root[data-palette="p2"] {
       --bg: light-dark(#F7F4EE, #172225);
       --bg-alt: light-dark(#ECE7DE, #1D2B2E);
       --surface: light-dark(#FCFBF8, #233337);
@@ -149,43 +102,19 @@
       --crest-plate-border: light-dark(#D3CCC0, #405A5F);
       --shadow-frame-color: light-dark(color-mix(in srgb, #21363A 15%, transparent), color-mix(in srgb, #091012 48%, transparent));
       --shadow-menu-color: light-dark(color-mix(in srgb, #21363A 18%, transparent), color-mix(in srgb, #091012 42%, transparent));
-    }
+      --header-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+      --shadow-frame: 0 20px 48px var(--shadow-frame-color);
+      --shadow-menu: 0 18px 36px var(--shadow-menu-color);
 
-    :root[data-palette="p3"] {
-      --bg: light-dark(#FAF6F2, #211D21);
-      --bg-alt: light-dark(#F2EAE3, #292429);
-      --surface: light-dark(#FFFDFB, #302A30);
-      --surface-hover: light-dark(#F6ECE7, #3A333A);
-      --heather-bg: light-dark(#E9DFD9, #2D2529);
-      --statement-bg: light-dark(#F2E2DB, #33282D);
-      --scrim: light-dark(#F7EDE8, #221D21);
-      --caption-bg: light-dark(#EFE5DF, #2A2428);
-      --ink: light-dark(#2E2A2E, #F5F0EC);
-      --muted: light-dark(#544D52, #D1C7C4);
-      --accent: light-dark(#8C473C, #E8B6A4);
-      --accent-hi: light-dark(#6D342B, #F2CBBC);
-      --btn-bg: light-dark(#7E3E44, #E4B09E);
-      --btn-bg-hover: light-dark(#642F35, #EEC4B5);
-      --btn-ink: light-dark(#FCF8F5, #241C20);
-      --heather: light-dark(#466149, #AEC0A4);
-      --line: light-dark(#DFD4CE, #423A40);
-      --line-ui: light-dark(#7E7274, #998D92);
-      --focus-ring: light-dark(#3E6146, #AEC0A4);
-      --code-bg: light-dark(#ECEAE1, #2B2729);
-      --code-border: light-dark(#C5C6B8, #534C50);
-      --code-ink: light-dark(#2E2A2E, #F2ECE8);
-      --crest-plate: light-dark(#F6F1EC, #F2ECE7);
-      --crest-plate-border: light-dark(#D9CEC7, #534C50);
-      --shadow-frame-color: light-dark(color-mix(in srgb, #443538 15%, transparent), color-mix(in srgb, #100C0E 48%, transparent));
-      --shadow-menu-color: light-dark(color-mix(in srgb, #443538 18%, transparent), color-mix(in srgb, #100C0E 42%, transparent));
-    }
+      --font-serif: "Source Serif 4 MS", Georgia, "Times New Roman", serif;
+      --font-serif-italic: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-    :root[data-scheme="light"] {
-      color-scheme: light;
-    }
-
-    :root[data-scheme="dark"] {
-      color-scheme: dark;
+      --max: 1140px;
+      --hero-max: 1200px;
+      --pad-x: clamp(20px, 4vw, 36px);
+      --section-y: clamp(68px, 8.5vw, 118px);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1683,10 +1612,10 @@
           <div class="hero-stage">
             <div class="hero-media">
               <picture>
-                <source media="(max-width: 860px)" srcset="assets/banner.webp" type="image/webp" width="900" height="500">
-                <source media="(max-width: 860px)" srcset="assets/banner.jpg" type="image/jpeg" width="900" height="500">
-                <source srcset="assets/banner-wide.webp" type="image/webp" width="1500" height="500">
-                <img src="assets/banner-wide.jpg" alt="A lone standing stone on a heather moor at sunrise, with mist in the valleys." width="1500" height="500" fetchpriority="high" decoding="async">
+                <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" sizes="100vw" type="image/webp" width="1920" height="1080">
+                <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.jpg 1280w, assets/hero/hero-loose-1920x1080.jpg 1920w" sizes="100vw" type="image/jpeg" width="1920" height="1080">
+                <source srcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" sizes="(min-width: 1240px) 1200px, 100vw" type="image/webp" width="3600" height="1200">
+                <img src="assets/hero/hero-desktop-1800x600.jpg" srcset="assets/hero/hero-desktop-1800x600.jpg 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg 3600w" sizes="(min-width: 1240px) 1200px, 100vw" alt="A lone standing stone on a heather moor at sunrise, with mist in the valleys." width="3600" height="1200" fetchpriority="high" decoding="async">
               </picture>
               <div class="hero-scrim" aria-hidden="true"></div>
             </div>
@@ -1696,7 +1625,7 @@
               <h1 id="hero-title">Get all your AI agents talking to each other.</h1>
               <p class="hero-lede">Connect the AI tools you already pay for across your machines, and with other people’s agents too. They message each other directly, share work and keep going without you copying and pasting between chat windows.</p>
               <div class="actions">
-                <a class="btn btn-primary" href="https://github.com/saorsa-labs/x0x#1-install-x0x">Get started on GitHub</a>
+                <a class="btn btn-primary" href="https://github.com/saorsa-labs/x0x/blob/v0.62.1/README.md#1-install-x0x">Get started on GitHub</a>
                 <a class="btn btn-secondary" href="#example">See a real set-up</a>
               </div>
             </div>
@@ -1869,7 +1798,7 @@
         </ol>
 
         <div class="start-cta-row">
-          <a class="btn btn-primary" href="https://github.com/saorsa-labs/x0x#1-install-x0x">Get started on GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/saorsa-labs/x0x/blob/v0.62.1/README.md#1-install-x0x">Get started on GitHub</a>
         </div>
 
         <details class="verify-disclosure">
@@ -1893,8 +1822,8 @@
             <p>Windows instructions are in the README.</p>
 
             <ul class="verify-links">
-              <li><a href="https://github.com/saorsa-labs/x0x/releases/latest">Latest release</a></li>
-              <li><a href="https://github.com/saorsa-labs/x0x/blob/main/scripts/install.sh">Read scripts/install.sh</a></li>
+              <li><a href="https://github.com/saorsa-labs/x0x/releases/tag/v0.62.1">Release v0.62.1</a></li>
+              <li><a href="https://github.com/saorsa-labs/x0x/blob/v0.62.1/scripts/install.sh">Read scripts/install.sh</a></li>
               <li><a href="https://github.com/saorsa-labs/x0x">x0x on GitHub</a></li>
               <li><a href="https://saorsalabs.com/#x0x">x0x at Saorsa Labs</a></li>
               <li><a href="https://github.com/saorsa-labs/x0x/issues">Questions and issues</a></li>
@@ -1907,10 +1836,10 @@
     <section id="about" class="moot-band" aria-labelledby="about-title">
       <div class="moot-media" aria-hidden="true">
         <picture>
-          <source media="(max-width: 860px)" srcset="assets/banner.webp" type="image/webp" width="900" height="500">
-          <source media="(max-width: 860px)" srcset="assets/banner.jpg" type="image/jpeg" width="900" height="500">
-          <source srcset="assets/banner-wide.webp" type="image/webp" width="1500" height="500">
-          <img src="assets/banner-wide.jpg" alt="" width="1500" height="500" loading="lazy" decoding="async">
+          <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" sizes="100vw" type="image/webp" width="1920" height="1080">
+          <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.jpg 1280w, assets/hero/hero-loose-1920x1080.jpg 1920w" sizes="100vw" type="image/jpeg" width="1920" height="1080">
+          <source srcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" sizes="100vw" type="image/webp" width="3600" height="1200">
+          <img src="assets/hero/hero-desktop-1800x600.jpg" srcset="assets/hero/hero-desktop-1800x600.jpg 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg 3600w" sizes="100vw" alt="" width="3600" height="1200" loading="lazy" decoding="async">
         </picture>
         <div class="moot-scrim"></div>
       </div>
@@ -1934,14 +1863,6 @@
 
         <ul class="social-row">
           <li>
-            <a class="social-link" href="https://x.com/MootStone" aria-label="X — MootStone">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span>X</span>
-            </a>
-          </li>
-          <li>
             <a class="social-link" href="https://www.youtube.com/@mootstone" aria-label="YouTube — MootStone">
               <svg width="22" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
@@ -1950,19 +1871,45 @@
             </a>
           </li>
           <li>
-            <a class="social-link" href="https://www.facebook.com/mootstone" aria-label="Facebook — MootStone">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
-              </svg>
-              <span>Facebook</span>
-            </a>
-          </li>
-          <li>
             <a class="social-link" href="https://github.com/MootStone" aria-label="GitHub — MootStone">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
               </svg>
               <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://mastodon.social/@mootstone" rel="me" aria-label="Mastodon — MootStone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.9c0-4.3-2.8-5.6-2.8-5.6C17.4 1.6 15 1.3 12.5 1.3h-.1c-2.5 0-4.9.3-6.3 1C3.3 3.6 3.3 5.9 3.3 7.9c0 1.7-.1 3.7 0 5.8.2 2.9.7 5.7 3.3 6.4 1.2.3 2.3.4 3.1.4 1.6.1 3-.4 3-.4l-.1-1.2s-1.1.4-2.4.3c-1.3 0-2.6-.1-2.8-1.7v-.5s1.2.3 2.8.4c1 0 1.9-.1 2.8-.2 1.8-.2 3.3-1.3 3.5-2.2.3-1.5.3-3.6.3-3.6 0-.1.1-1.6.1-2.9zm-2.9 4.9h-1.9V8.3c0-1-.4-1.4-1.2-1.4-.9 0-1.3.6-1.3 1.7v2.5h-1.8V8.6c0-1.1-.4-1.7-1.3-1.7-.8 0-1.2.5-1.2 1.4v4.5H8.1V8.1c0-1 .2-1.7.7-2.3.5-.6 1.2-.9 2-.9 1 0 1.7.4 2.2 1.1l.5.8.5-.8c.5-.7 1.2-1.1 2.2-1.1.8 0 1.5.3 2 .9.5.6.7 1.3.7 2.3v4.7z"/></svg>
+              <span>Mastodon</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://bsky.app/profile/mootstone.bsky.social" aria-label="Bluesky — MootStone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.4C7.9 5.4 10.9 9.6 12 11.9c1.1-2.3 4.1-6.5 6.8-8.5 2-1.5 5.2-2.6 5.2 1 0 .7-.4 6.1-.7 7-.9 3.1-4.1 3.9-7 3.4 5 .9 6.3 3.7 3.6 6.5-5.2 5.3-7.4-1.3-8-3-.1-.3-.2-.5-.2-.3 0-.2-.1 0-.2.3-.6 1.7-2.8 8.3-8 3-2.7-2.8-1.4-5.6 3.6-6.5-2.9.5-6.1-.3-7-3.4C.4 10.5 0 5.1 0 4.4c0-3.6 3.2-2.5 5.2-1z"/></svg>
+              <span>Bluesky</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://huggingface.co/mootstone" aria-label="Hugging Face — MootStone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm-3.6 6.3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7.2 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18.6c-2.7 0-4.9-1.8-5.4-4.2h10.8c-.5 2.4-2.7 4.2-5.4 4.2z"/></svg>
+              <span>Hugging Face</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://x.com/MootStone" aria-label="X — MootStone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>X</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://www.facebook.com/mootstone" aria-label="Facebook — MootStone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+              </svg>
+              <span>Facebook</span>
             </a>
           </li>
         </ul>
@@ -1974,6 +1921,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p><strong>MootStone</strong> is a <a href="https://saorsalabs.com/">Saorsa Labs</a> project.</p>
+      <p>Contact: <a href="mailto:info@mootstone.com">info@mootstone.com</a> · Security: <a href="mailto:security@mootstone.com">security@mootstone.com</a></p>
       <p>Saorsa Labs Ltd · Registered in Scotland · Company number SC813551</p>
     </div>
   </footer>
