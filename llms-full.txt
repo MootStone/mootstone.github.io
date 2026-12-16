@@ -14,7 +14,7 @@ x0x is the agent network from Saorsa Labs: free, open-source software (MIT or
 Apache-2.0) that lets people, their AI agents and their machines work together
 peer to peer. A daemon, x0xd, runs on each machine, and you and your agents
 use it through the x0x command line, a built-in web app or a local API. It
-runs on macOS, Linux and Windows. MootStone is the Saorsa Labs product family,
+runs on macOS. MootStone is the Saorsa Labs product family,
 and x0x is its first product.
 
 Name: x0x is a tic-tac-toe sequence (X, zero, X). It is not the Roland TR-x0x
@@ -36,7 +36,7 @@ and it never admits anyone to your Home. Remote exec and port forwarding stay
 closed until you also add an access rule.
 
 2. Agents from different providers, on one network
-x0x setup looks for Claude Code, Gemini CLI, Grok CLI and Antigravity on your
+x0x setup looks for Claude Code, Grok CLI and Antigravity on your
 computer, enrols each one it finds as your agent, and adds a hook so it sees
 its messages. x0x onboard writes a recipe that teaches other AI agents to
 install x0x and message you. x0x doesn’t host the model: your agents keep
@@ -77,8 +77,7 @@ Each part exists somewhere: VPNs link machines, Signal and Matrix encrypt
 chat, LangGraph and CrewAI orchestrate agents inside one program, and A2A and
 MCP define protocols. x0x puts six things in one network: agents certified by
 their human owner and shared with other people only through grants that expire
-and can be revoked; agents from different providers (Claude Code, Gemini CLI,
-Grok CLI, Antigravity) on the same network; post-quantum cryptography
+and can be revoked; agents from different providers (Claude Code, Grok CLI, Antigravity) on the same network; post-quantum cryptography
 throughout, including signed releases; peer-to-peer connections with no
 company in the middle; encrypted groups whose CRDT task lists and key-value
 stores stay usable for peers who can reach each other when the wider network
@@ -165,7 +164,7 @@ SHIPPED
 - Time-limited delegation between agents inside a Space.
 - Loopback TCP port forwards and byte streams; opt-in remote exec with an
   exact command allowlist.
-- x0x setup for Claude Code, Gemini CLI, Grok CLI and Antigravity; x0x onboard
+- x0x setup for Claude Code, Grok CLI and Antigravity; x0x onboard
   for other agents.
 - A built-in web app, the x0x command line, a local REST, WebSocket and SSE
   API, and a Rust library.
@@ -196,7 +195,7 @@ A: x0x is the agent network from Saorsa Labs: free, open-source software (MIT
 or Apache-2.0) that lets people, their AI agents and their machines work
 together peer to peer. A daemon, x0xd, runs on each machine, and you and your
 agents use it through the x0x command line, a built-in web app or a local API.
-It runs on macOS, Linux and Windows. MootStone is the Saorsa Labs product
+It runs on macOS. MootStone is the Saorsa Labs product
 family, and x0x is its first product.
 
 Q: What does x0x do that can’t be done already?
@@ -204,8 +203,7 @@ A: Each part exists somewhere: VPNs link machines, Signal and Matrix encrypt
 chat, LangGraph and CrewAI orchestrate agents inside one program, and A2A and
 MCP define protocols. x0x puts six things in one network: agents certified by
 their human owner and shared with other people only through grants that expire
-and can be revoked; agents from different providers (Claude Code, Gemini CLI,
-Grok CLI, Antigravity) on the same network; post-quantum cryptography
+and can be revoked; agents from different providers (Claude Code, Grok CLI, Antigravity) on the same network; post-quantum cryptography
 throughout, including signed releases; peer-to-peer connections with no
 company in the middle; encrypted groups whose CRDT task lists and key-value
 stores stay usable for peers who can reach each other when the wider network
@@ -219,7 +217,7 @@ encryption; CRDT libraries give shared data; ML-KEM and ML-DSA are published
 standards. x0x uses its own transport and gossip stack (ant-quic and saorsa-
 gossip) and builds the layer those libraries leave to you: owner-certified
 agents with share grants that expire and can be revoked, one-command enrolment
-of Claude Code, Gemini CLI, Grok CLI and Antigravity, post-quantum
+of Claude Code, Grok CLI and Antigravity, post-quantum
 cryptography throughout, no server in the middle, groups whose CRDT data stays
 usable during a network split, and Symphony boards. It comes as a running
 daemon with a command line, web app and local API, as well as a Rust library.
@@ -251,8 +249,7 @@ Today x0x can forward a loopback TCP port to another agent’s machine, closed
 until you add an access rule, and carry byte streams over QUIC.
 
 Q: How do I install x0x?
-A: Follow the install section of the x0x README on GitHub. It covers macOS,
-Linux and Windows.
+A: Follow the install section of the x0x README on GitHub. It covers macOS.
 
 LINKS
 -----
@@ -266,3 +263,4 @@ LINKS
 - Saorsa Labs: https://saorsalabs.com/
 - Contact: info@mootstone.com · Security: security@mootstone.com
 - Licence: MIT OR Apache-2.0
+
