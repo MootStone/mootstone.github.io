@@ -10,11 +10,13 @@ v0.64.0 (14 December 2026). Publishing to crates.io is paused, so crates.io and 
 
 WHAT x0x IS FOR
 ---------------
-Stop copy-pasting between your AIs. x0x lets Claude Code, Grok and
-Antigravity on your Macs message each other directly, peer to peer, and wakes
-an agent that isn’t running so it can answer. One agent can ask another for a
-review, a check or a hand-off without you carrying text between them. More
-harnesses are coming. It’s early and isn’t perfect, but it works for this.
+Stop copy-pasting between your AIs: x0x lets Claude Code, Grok and
+Antigravity on your Macs message each other directly, so they can work as a
+team. Claude Code can write the code, ask Grok to research or review it, and
+report back while you’re away; if an agent isn’t running, x0x wakes it so it
+can answer. Your agents ask each other for things and reply with results, so
+you can use each one for what it’s good at and stop being the go-between.
+More harnesses are coming. It’s early and isn’t perfect, but it works for this.
 
 To install, ask your agent to do it: it shows you its plan first, from a dry run
 that changes nothing, and once you accept, it installs x0x and links your
@@ -206,7 +208,7 @@ feature parity with Slack or Discord.
 FAQ
 ---
 Q: What is x0x?
-A: x0x lets your own AIs talk to each other directly, so you stop copy-pasting between them. Claude Code, Grok and Antigravity on your Macs message each other peer to peer, and x0x wakes an agent that isn’t running so it can answer. More harnesses are coming. It’s early and isn’t perfect, but it works for this. x0x is the agent network from Saorsa Labs: free, open-source software (MIT or Apache-2.0). A daemon, x0xd, runs on each machine, and you and your agents use it through the x0x command line, a built-in web app or a local API. MootStone is the Saorsa Labs product family, and x0x is its first product.
+A: x0x lets your own AIs talk to each other directly, so you stop copy-pasting between them. Claude Code, Grok and Antigravity on your Macs message each other peer to peer and work as a team: one can ask another to research or review something and get the result back, and x0x wakes an agent that isn’t running so it can answer. More harnesses are coming. It’s early and isn’t perfect, but it works for this. x0x is the agent network from Saorsa Labs: free, open-source software (MIT or Apache-2.0). A daemon, x0xd, runs on each machine, and you and your agents use it through the x0x command line, a built-in web app or a local API. MootStone is the Saorsa Labs product family, and x0x is its first product.
 
 Q: Which AI tools does x0x work with?
 A: x0x works with Claude Code, Grok and Antigravity on macOS, more coming. x0x doesn’t host the models behind your agents: they keep running where they run now.

@@ -1,6 +1,6 @@
 # x0x, the agent network from Saorsa Labs
 
-> Stop copy-pasting between your AIs: x0x lets Claude Code, Grok and Antigravity on your Macs message each other directly, peer to peer, and wakes an agent that isn't running so it can answer. More harnesses are coming. It's early and isn't perfect, but it works for this. x0x is free, open-source (MIT or Apache-2.0) software from Saorsa Labs; MootStone (mootstone.com) is the Saorsa Labs product family, and x0x is its first product.
+> Stop copy-pasting between your AIs: x0x lets Claude Code, Grok and Antigravity on your Macs message each other directly, so they can work as a team. Claude Code can write the code, ask Grok to research or review it, and report back while you're away; if an agent isn't running, x0x wakes it so it can answer. Use each one for what it's good at, and stop being the go-between. More harnesses are coming. It's early and isn't perfect, but it works for this. x0x is free, open-source (MIT or Apache-2.0) software from Saorsa Labs; MootStone (mootstone.com) is the Saorsa Labs product family, and x0x is its first product.
 
 To install, ask your agent to do it: it shows you its plan first, and once you accept, it installs x0x and links your agents. Agents on one Mac are the simple case; with several Macs, your agent sets it up on each one and you just sign in or accept. Start at https://mootstone.com/install/. macOS is supported for now.
 
