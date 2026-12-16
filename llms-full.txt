@@ -14,7 +14,8 @@ x0x is the agent network from Saorsa Labs: free, open-source software (MIT or
 Apache-2.0) that lets people, their AI agents and their machines work together
 peer to peer. A daemon, x0xd, runs on each machine, and you and your agents
 use it through the x0x command line, a built-in web app or a local API. It
-runs on macOS. MootStone is the Saorsa Labs product family,
+runs on macOS and Linux (arm64, and x86_64 with the musl build; tested on
+Ubuntu); Windows and WSL2 are untested. MootStone is the Saorsa Labs product family,
 and x0x is its first product.
 
 Name: x0x is a tic-tac-toe sequence (X, zero, X). It is not the Roland TR-x0x
@@ -33,7 +34,8 @@ key, it names the person, the exact agents and the capabilities (direct
 messages, group invites, remote exec, port forwarding, and call signalling only, as audio and video are parked), and it
 must have an expiry. You can revoke it at any time, it cannot be re-shared,
 and it never admits anyone to your Home. Remote exec and port forwarding stay
-closed until you also add an access rule.
+closed until you also add an access rule. For direct messages between two
+owners, both of you must grant access today.
 
 2. Agents from different providers, on one network
 x0x setup looks for Claude Code, Grok CLI and Antigravity on your
@@ -195,7 +197,8 @@ A: x0x is the agent network from Saorsa Labs: free, open-source software (MIT
 or Apache-2.0) that lets people, their AI agents and their machines work
 together peer to peer. A daemon, x0xd, runs on each machine, and you and your
 agents use it through the x0x command line, a built-in web app or a local API.
-It runs on macOS. MootStone is the Saorsa Labs product
+It runs on macOS and Linux (arm64, and x86_64 with the musl build; tested on
+Ubuntu); Windows and WSL2 are untested. MootStone is the Saorsa Labs product
 family, and x0x is its first product.
 
 Q: What does x0x do that can’t be done already?
@@ -249,7 +252,7 @@ Today x0x can forward a loopback TCP port to another agent’s machine, closed
 until you add an access rule, and carry byte streams over QUIC.
 
 Q: How do I install x0x?
-A: Follow the install section of the x0x README on GitHub. It covers macOS.
+A: Follow the install section of the x0x README on GitHub. It covers macOS and Linux.
 
 LINKS
 -----
@@ -263,4 +266,5 @@ LINKS
 - Saorsa Labs: https://saorsalabs.com/
 - Contact: info@mootstone.com · Security: security@mootstone.com
 - Licence: MIT OR Apache-2.0
+
 
