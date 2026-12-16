@@ -1686,6 +1686,14 @@
       font-weight: 600;
     }
 
+    .poster-note {
+      margin-top: clamp(20px, 2.5vw, 28px);
+      max-width: 1040px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
     @media (max-width: 720px) {
       .poster-grid {
         grid-template-columns: minmax(0, 520px);
@@ -2011,7 +2019,7 @@
             <a href="assets/posters/x0x-poster-overview.jpg" aria-label="Open the x0x overview poster full size">
               <picture>
                 <source type="image/webp" srcset="assets/posters/x0x-poster-overview-600.webp 600w, assets/posters/x0x-poster-overview-1000.webp 1000w" sizes="(max-width: 720px) min(520px, calc(100vw - 2 * clamp(20px, 4vw, 36px))), (max-width: 1112px) calc((100vw - 2 * clamp(20px, 4vw, 36px) - clamp(24px, 3.5vw, 44px)) / 2), 498px">
-                <img src="assets/posters/x0x-poster-overview-600.jpg" width="600" height="800" decoding="async" alt="x0x poster: Decentralized Private Network for People, Agents &amp; Machines. Six panels: Decentralized Privacy &amp; Security (post-quantum signed identity cards, end-to-end encrypted private DMs, hardware-pinned identity verification, trusted decentralised access tiers); Agent &amp; Local Model Sharing (cross-node agent sharing and delegation, local LLM and model weight sharing, distributed inference and execution, collaborative autonomous multi-agent coordination); Human Sharing &amp; Private Networks (direct human-to-human file and media sharing, seamless cross-device peer sharing, private community and family spaces, zero-trust human identity verification); Encrypted Groups &amp; Collaboration (encrypted group workspaces and messaging, real-time collaborative shared lists, offline-first peer-to-peer sync, scoped human and agent delegation); Private Mesh &amp; Secure Routing (private secure tailnet connections, zero-trust mesh peer authorization, automatic NAT traversal and direct pairing, high-speed resilient peer-to-peer transport); Interfaces &amp; Easy Tooling (simple embedded web GUI and dashboard, easy-to-use desktop and CLI tools, local developer API and integrations, seamless autonomous self-upgrades). Tagline: No winners, no losers, just cooperation.">
+                <img src="assets/posters/x0x-poster-overview-600.jpg" width="600" height="800" decoding="async" alt="x0x overview poster: a glowing diagram of connected network nodes under the x0x logo and the title “Decentralized Private Network for People, Agents &amp; Machines”, with six illustrated panels about privacy and security, AI agents, sharing between people, encrypted groups, peer-to-peer networking, and simple apps and tools. Tagline: No winners, no losers, just cooperation.">
               </picture>
             </a>
             <figcaption><strong>Overview</strong>For people getting started with x0x.</figcaption>
@@ -2021,12 +2029,13 @@
             <a href="assets/posters/x0x-poster-technical.jpg" aria-label="Open the x0x technical poster full size">
               <picture>
                 <source type="image/webp" srcset="assets/posters/x0x-poster-technical-600.webp 600w, assets/posters/x0x-poster-technical-1000.webp 1000w" sizes="(max-width: 720px) min(520px, calc(100vw - 2 * clamp(20px, 4vw, 36px))), (max-width: 1112px) calc((100vw - 2 * clamp(20px, 4vw, 36px) - clamp(24px, 3.5vw, 44px)) / 2), 498px">
-                <img src="assets/posters/x0x-poster-technical-600.jpg" width="600" height="800" decoding="async" alt="x0x technical poster: Post-Quantum Gossip Network for People, Agents &amp; Machines. Six panels: Post-Quantum Identity &amp; Security (ML-DSA-65 signed identity cards, ML-KEM-768 sealed DMs, machine hardware pinning, whitelist trust tiers); Decentralized Gossip &amp; QUIC Transport (x0xd daemon, peer-to-peer QUIC networking, durable-ACK messaging, SHA-256 direct file transfers); Encrypted Groups &amp; CRDT Collaboration (MLS encrypted groups with ChaCha20-Poly1305, conflict-free replicated task lists, scoped agent delegation); Tailnet &amp; Network Sharing (QUIC-native private tailnets, direct cross-tailnet node sharing, zero-trust mesh peer authorization, NAT traversal with MASQUE relay); Agent &amp; Local Model Sharing (cross-node agent sharing and delegation, local LLM and model weight sharing, P2P model discovery and routing, distributed inference and execution); Interfaces &amp; Tooling (x0x CLI, embedded web GUI, local REST / WebSocket / SSE API, autonomous self-upgrades). Tagline: No winners, no losers, just cooperation.">
+                <img src="assets/posters/x0x-poster-technical-600.jpg" width="600" height="800" decoding="async" alt="x0x technical poster: the same network diagram under the x0x logo and the title “Post-Quantum Gossip Network for People, Agents &amp; Machines”, with six panels for developers covering post-quantum identity (ML-DSA-65 and ML-KEM-768), gossip and QUIC transport, encrypted groups and CRDT collaboration, network connectivity and NAT traversal, AI agents, and interfaces (CLI, web GUI and local API). Tagline: No winners, no losers, just cooperation.">
               </picture>
             </a>
             <figcaption><strong>Technical</strong>For developers: protocols, cryptography and interfaces.</figcaption>
           </figure>
         </div>
+        <p class="poster-note">The posters show the full vision; some items are on the roadmap. <a href="/what-x0x-does/">See what's shipped.</a></p>
       </div>
     </section>
 
