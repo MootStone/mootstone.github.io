@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/source-serif-4-latin-600.woff2">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 861px)" imagesrcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" imagesizes="(min-width: 1240px) 1200px, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" media="(min-width: 861px)" imagesrcset="assets/hero/hero-desktop-1800x600.webp?v=2 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp?v=2 3600w" imagesizes="(min-width: 1240px) 1200px, 100vw" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" media="(max-width: 860px)" imagesrcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
   <meta property="og:type" content="website">
@@ -598,7 +598,7 @@
 
     .hero-media img {
       object-fit: cover;
-      object-position: 74% 50%;
+      object-position: 96% 50%;
     }
 
     /* Directional legibility scrim: >=0.88 alpha across left 51%, keeping right stone natural */
@@ -1448,7 +1448,7 @@
 
     .moot-media img {
       object-fit: cover;
-      object-position: 76% 42%;
+      object-position: 96% 50%;
     }
 
     .moot-scrim {
@@ -1773,8 +1773,8 @@
               <picture>
                 <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" sizes="100vw" type="image/webp" width="1920" height="1080">
                 <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.jpg 1280w, assets/hero/hero-loose-1920x1080.jpg 1920w" sizes="100vw" type="image/jpeg" width="1920" height="1080">
-                <source srcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" sizes="(min-width: 1240px) 1200px, 100vw" type="image/webp" width="3600" height="1200">
-                <img src="assets/hero/hero-desktop-1800x600.jpg" srcset="assets/hero/hero-desktop-1800x600.jpg 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg 3600w" sizes="(min-width: 1240px) 1200px, 100vw" alt="A lone standing stone on a heather moor at sunrise, with mist in the valleys." width="3600" height="1200" fetchpriority="high" decoding="async">
+                <source srcset="assets/hero/hero-desktop-1800x600.webp?v=2 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp?v=2 3600w" sizes="(min-width: 1240px) 1200px, 100vw" type="image/webp" width="3600" height="1200">
+                <img src="assets/hero/hero-desktop-1800x600.jpg?v=2" srcset="assets/hero/hero-desktop-1800x600.jpg?v=2 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg?v=2 3600w" sizes="(min-width: 1240px) 1200px, 100vw" alt="A lone standing stone on a heather moor at sunrise, with mist in the valleys." width="3600" height="1200" fetchpriority="high" decoding="async">
               </picture>
               <div class="hero-scrim" aria-hidden="true"></div>
             </div>
@@ -2043,8 +2043,8 @@
         <picture>
           <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.webp 1280w, assets/hero/hero-loose-1920x1080.webp 1920w" sizes="100vw" type="image/webp" width="1920" height="1080">
           <source media="(max-width: 860px)" srcset="assets/hero/hero-loose-1280x720.jpg 1280w, assets/hero/hero-loose-1920x1080.jpg 1920w" sizes="100vw" type="image/jpeg" width="1920" height="1080">
-          <source srcset="assets/hero/hero-desktop-1800x600.webp 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp 3600w" sizes="100vw" type="image/webp" width="3600" height="1200">
-          <img src="assets/hero/hero-desktop-1800x600.jpg" srcset="assets/hero/hero-desktop-1800x600.jpg 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg 3600w" sizes="100vw" alt="" width="3600" height="1200" loading="lazy" decoding="async">
+          <source srcset="assets/hero/hero-desktop-1800x600.webp?v=2 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.webp?v=2 3600w" sizes="100vw" type="image/webp" width="3600" height="1200">
+          <img src="assets/hero/hero-desktop-1800x600.jpg?v=2" srcset="assets/hero/hero-desktop-1800x600.jpg?v=2 1800w, assets/hero-3000px/mootstone-hero-desktop-3600x1200.jpg?v=2 3600w" sizes="100vw" alt="" width="3600" height="1200" loading="lazy" decoding="async">
         </picture>
         <div class="moot-scrim"></div>
       </div>
