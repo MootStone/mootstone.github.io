@@ -697,6 +697,12 @@
     .launch-film-play:hover .launch-film-play-badge { transform: scale(1.06); background: color-mix(in srgb, #0b1418 88%, transparent); }
     .launch-film-play:focus-visible { outline: none; }
     .launch-film-play:focus-visible .launch-film-play-badge { outline: 3px solid #fff; outline-offset: 4px; }
+    /* Narrow screens: smaller play button, closer to the bottom edge, clear of the poster lockup text */
+    @media (max-width: 480px) {
+      .launch-film-play { padding-bottom: 2px; }
+      .launch-film-play-badge { width: 46px; height: 46px; }
+    }
+
     .launch-film-caption {
       margin: 12px 0 0;
       font-size: 0.9rem;
@@ -914,6 +920,16 @@
       video.addEventListener('play', function () { button.hidden = true; });
     })();
   </script>
+  <script>
+    (function () {
+      var video = document.querySelector('[data-launch-film]');
+      if (!video) return;
+      video.addEventListener('play', function () {
+        window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: 'launch-film-play', title: 'x0x launch film play', event: true});
+      }, { once: true });
+    })();
+  </script>
+  <script data-goatcounter="https://mootstone.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 

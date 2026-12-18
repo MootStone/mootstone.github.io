@@ -2154,6 +2154,16 @@
       });
     })();
   </script>
+  <script>
+    (function () {
+      var video = document.querySelector('#video video');
+      if (!video) return;
+      video.addEventListener('play', function () {
+        window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: 'intro-video-play', title: 'x0x intro video play', event: true});
+      }, { once: true });
+    })();
+  </script>
+  <script data-goatcounter="https://mootstone.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 
