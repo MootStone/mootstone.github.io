@@ -652,6 +652,62 @@
       .desktop-nav a { padding: 8px 8px; }
     }
 
+
+    /* How x0x works: launch film (click to play, nothing loads until then) */
+    .launch-film { margin: clamp(28px, 3.5vw, 40px) 0 0; max-width: 960px; }
+    .launch-film-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070b12;
+      box-shadow: var(--shadow-frame);
+    }
+    .launch-film-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .launch-film-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .launch-film-play[hidden] { display: none; }
+    .launch-film-play { place-items: end; justify-content: center; padding: clamp(10px, 2vw, 22px); }
+    .launch-film-play-badge {
+      display: grid;
+      place-items: center;
+      width: clamp(52px, 5.6vw, 68px);
+      height: clamp(52px, 5.6vw, 68px);
+      border-radius: 50%;
+      background: color-mix(in srgb, #0b1418 72%, transparent);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      color: #fff;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+    .launch-film-play-badge svg { width: 42%; height: 42%; margin-left: 6%; }
+    .launch-film-play:hover .launch-film-play-badge { transform: scale(1.06); background: color-mix(in srgb, #0b1418 88%, transparent); }
+    .launch-film-play:focus-visible { outline: none; }
+    .launch-film-play:focus-visible .launch-film-play-badge { outline: 3px solid #fff; outline-offset: 4px; }
+    .launch-film-caption {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .launch-film-play-badge { transition: none; }
+      .launch-film-play:hover .launch-film-play-badge { transform: none; }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -810,6 +866,27 @@
         <p class="note">Sources: the <a href="https://github.com/saorsa-labs/x0x/blob/main/README.md">x0x README</a>, the <a href="https://github.com/saorsa-labs/x0x/blob/main/CHANGELOG.md">CHANGELOG</a> and the <a href="https://github.com/saorsa-labs/x0x/blob/main/docs/adr/consolidated/README.md">accepted design decisions</a>. A plain-text version for AI tools is at <a href="/llms-full.txt">/llms-full.txt</a>.</p>
       </div>
     </section>
+    <section id="how-it-works" class="band band-alt" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">Watch</p>
+        <h2 id="how-title">How x0x works</h2>
+        <p class="section-intro">A short film of x0x connecting AI agents across machines and tools, peer to peer.</p>
+
+        <figure class="launch-film">
+          <div class="launch-film-frame">
+            <video controls playsinline preload="none" poster="/assets/video/x0x-launch-film-poster.jpg?v=1" width="1920" height="1080" title="x0x launch film" data-launch-film>
+              <source src="/assets/video/x0x-launch-film.mp4?v=1" type="video/mp4">
+              Your browser does not support embedded video. <a href="/assets/video/x0x-launch-film.mp4?v=1">Download the launch film</a>.
+            </video>
+            <button class="launch-film-play" type="button" aria-label="Play the x0x launch film" hidden data-launch-play>
+              <span class="launch-film-play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            </button>
+          </div>
+          <figcaption class="launch-film-caption">Shown on x0x v0.65.0, out soon.</figcaption>
+        </figure>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -819,6 +896,24 @@
       <p>Saorsa Labs Ltd · Registered in Scotland · Company number SC813551</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var video = document.querySelector('[data-launch-film]');
+      var button = document.querySelector('[data-launch-play]');
+      if (!video || !button) return;
+      button.hidden = false;
+      video.controls = false;
+      button.addEventListener('click', function () {
+        button.hidden = true;
+        video.controls = true;
+        video.preload = 'auto';
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+        video.focus({ preventScroll: true });
+      });
+      video.addEventListener('play', function () { button.hidden = true; });
+    })();
+  </script>
 </body>
 </html>
 
