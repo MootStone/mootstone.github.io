@@ -2282,10 +2282,13 @@ Follow these rules strictly:
 
 Before making any changes: one upfront check-in
 - First inspect this computer without changing anything: do step 0, and check which supported assistants are installed (`claude` for Claude Code, `agy` for Google Antigravity, `gemini` for Gemini CLI, `grok` for Grok CLI), for example with `command -v claude agy gemini grok`.
-- Then, in one message, show me a short plain-English plan of what you will do, including which supported assistants you found. In the same message, ask me for my name (human name), what to name this computer, and what to name you / my other agents on this machine, and ask for one go-ahead to install x0x and connect those assistants.
+- Then, in one message, show me a short plain-English plan of what you will do, including which supported assistants you found. In the same message, ask me for my name (human name), what to name this computer, and what to name your agent (and any other agents on this machine), and ask for one go-ahead to install x0x and connect those assistants.
 - Wait for my answers and my go-ahead. After that, do steps 1 to 5 without stopping to ask again, except where a step says to ask me first: before linking another computer, before enrolling any CLI agent that is not one of the supported assistants above, and before integrating AI tools that were not part of the plan I approved.
 
 0. Check this computer
+- First check whether you have shell access on my actual Mac or Linux computer: not a phone or web chat without local terminal access, and not a temporary cloud sandbox or container.
+- If you are a phone or web assistant linked to one of my Mac or Linux computers (for example Grok Bot connected to my Mac), ask me whether I want you to run setup on that linked computer, and continue there only if I say yes.
+- Otherwise, if you have no shell access on my actual Mac or Linux computer, stop and do not install x0x inside a temporary cloud sandbox. Explain in one line that x0x runs on a Mac or Linux computer, tell me to open an AI with terminal access on my Mac or Linux machine (or open `mootstone.com/get` there) and paste this same prompt, and offer to walk me through getting started when I am at my computer.
 - Run `uname -s; uname -m`. If `uname` is not found, this is probably native Windows: stop and tell me "This guided install covers Mac and Linux only, so I can't set x0x up on Windows."
 - On Linux, check for systemd: `[ "$(cat /proc/1/comm 2&gt;/dev/null)" = systemd ] &amp;&amp; systemctl --user show-environment &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo "systemd: yes" || echo "systemd: no"`. If it says no, x0x cannot be set to start at login; that is a limitation, not a failure.
 
@@ -2320,7 +2323,10 @@ Before making any changes: one upfront check-in
 
 5. Verify end to end
 - If two or more agents are connected: send one test message between them with `x0x harness dm` and confirm delivery (or use setup's own test message result, `test_message.delivered` in the JSON report).
-- If only one agent is connected on this machine so far: verify `x0x health` and `x0x harness who` instead, and explain in plain English how to add a second agent on this computer or install x0x on another computer.
+- If only one agent is connected on this machine so far: verify `x0x health` and `x0x harness who`. Treat a single-agent setup as complete and immediately useful, and offer three concrete next moves:
+  1. Connect with a friend or colleague: offer to print my shareable agent card (`x0x onboard` or `x0x agent card`) so I can send it by text or email, or to accept a friend's card and allow their DMs (following `SKILL.md`, for example `x0x trust set &lt;agent id&gt; trusted`).
+  2. Start or join a group: offer to create a private encrypted group (`x0x group create &lt;name&gt; --preset private_secure`) and share an invite link (`x0x group invite &lt;group id&gt;`), or join one I was sent (`x0x group join &lt;invite&gt;`).
+  3. Add another AI or computer: connect a second assistant on this machine, or link another Mac or Linux computer.
 - Report back in plain English: what passed verification, what's connected, how to add another computer or teammate, and which AI apps I need to restart so the new hooks take effect.</pre>
             </details>
           </div>
