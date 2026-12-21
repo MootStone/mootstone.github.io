@@ -2336,6 +2336,8 @@ Windows (native, PowerShell 5.1 or later):
 - Share signed agent cards (`x0x onboard` prints an install/join recipe and my signed agent card) and grant DMs to other people (`x0x grant dm --user &lt;user_id&gt; --harness &lt;LABEL&gt;`) only when I ask, and set trust deliberately.
 - Use `SKILL.md` for everything else: encrypted groups, shared stores, task lists, and file transfers.
 
+- Before step 5, make sure the x0x daemon is still running: on Windows it may not start by itself or stay running between shells. On macOS and Linux, run `x0x health || x0x start`. In Windows PowerShell, `||` does not work in Windows PowerShell 5.1, so run `x0x health; if ($LASTEXITCODE -ne 0) { x0x start }` instead. If you had to start it, check again with `x0x health`. Do not start extra daemons.
+
 5. Verify end to end, then connect with someone
 - If two or more agents are enrolled: send one test waking DM between them with `x0x harness dm` and confirm delivery and wake without polling (or use setup's own test message result, `test_message.delivered` in the JSON report).
 - If only one agent is enrolled on this machine so far: verify `x0x health` and `x0x harness who`.

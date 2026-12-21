@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lQ+QAEhlH/elZD60FsKt4eMd8j6/QExiiJnRtHDk8i4=' 'sha256-AbTocVpeTFtnrsNCpIT59VpxW0xuCLfPQNp77Q8TjOE='; style-src 'sha256-/0Vy89RvMeHJnuOpvxUWJW7GOFJXp3DsGsEs4su+G9k='; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Invite a friend to x0x · MootStone</title>
   <meta name="description" content="Invite a friend or colleague to connect on x0x, or open an x0x invite and hand the prompt to your AI agent. Works whether or not they already have x0x.">
@@ -649,6 +650,7 @@
     .steps { padding-left: 1.3em; }
     .steps li { margin: 6px 0; }
     [hidden] { display: none !important; }
+    .spaced-top { margin-top: 22px; }
   </style>
 </head>
 <body id="top">
@@ -708,7 +710,7 @@
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
           </div>
-          <p style="margin-top:22px"><button class="btn btn-secondary" type="button" id="show-builder">Make my own invite link</button></p>
+          <p class="spaced-top"><button class="btn btn-secondary" type="button" id="show-builder">Make my own invite link</button></p>
         </div>
 
         <div id="invalid-note" class="verify-note" hidden>
@@ -762,7 +764,7 @@
               <span class="copy-status" role="status" aria-live="polite"></span>
             </div>
           </div>
-          <p style="margin-top:22px">New to x0x yourself? <a href="/#start">Set up x0x with your AI</a>.</p>
+          <p class="spaced-top">New to x0x yourself? <a href="/#start">Set up x0x with your AI</a>.</p>
         </div>
       </div>
     </section>
