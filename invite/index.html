@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lQ+QAEhlH/elZD60FsKt4eMd8j6/QExiiJnRtHDk8i4=' 'sha256-AbTocVpeTFtnrsNCpIT59VpxW0xuCLfPQNp77Q8TjOE='; style-src 'sha256-/0Vy89RvMeHJnuOpvxUWJW7GOFJXp3DsGsEs4su+G9k='; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lQ+QAEhlH/elZD60FsKt4eMd8j6/QExiiJnRtHDk8i4=' 'sha256-nbKHoxSevYKLUhTLA+omr6crgVxMg4lEVXBml+d8oQ4='; style-src 'sha256-/0Vy89RvMeHJnuOpvxUWJW7GOFJXp3DsGsEs4su+G9k='; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Invite a friend to x0x · MootStone</title>
   <meta name="description" content="Invite a friend or colleague to connect on x0x, or open an x0x invite and hand the prompt to your AI agent. Works whether or not they already have x0x.">
@@ -826,6 +826,9 @@
         '5. For direct two-way messages after that, each side grants the other, with their own user\'s agreement:',
         '   x0x grant dm --user <the other person\'s user id>',
         '   Their user id shows as sender_user_id in x0x direct requests list; mine is shown by x0x agent user-id.',
+        '   Note: x0x grant dm --user <uid> grants DM access to my daemon only; by default it skips my enrolled assistants (harnesses), which are listed under skipped_agents in its output. Those messages reach my x0x inbox but do not wake my assistant. If I also want my friend to be able to wake an enrolled assistant (such as claude), ask me first, then run:',
+        '   x0x grant dm --user <uid> --harness <label>',
+        '   The label (for example claude) is shown by x0x harness list. Then give my friend the wake command x0x harness dm --as <their label> <my daemon agent id> <my sub-agent id> "<message>", with my daemon agent id from x0x agent and my sub-agent id from x0x harness list. A plain x0x direct send never wakes an assistant.',
         '6. Tell me in plain English what happened, and give me my own invite link, https://mootstone.com/invite/#a=<my agent id> (x0x agent shows my agent id), so I can invite others.'
       ].join('\n');
     }
