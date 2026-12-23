@@ -298,6 +298,9 @@ LINKS
 - What x0x does that nothing else does: https://mootstone.com/what-x0x-does/
 - Source and README: https://github.com/saorsa-labs/x0x
 - Install prompt for AI agents: https://mootstone.com/install.txt
+- x0x skill discovery for Hermes and other agents: https://mootstone.com/.well-known/skills/index.json
+- x0x skill discovery index for tools that read /.well-known/agent-skills/: https://mootstone.com/.well-known/agent-skills/index.json
+- x0x SKILL.md on mootstone.com: https://mootstone.com/.well-known/skills/x0x/SKILL.md
 - Invite a friend on x0x: https://mootstone.com/invite/
 - Install (README): https://github.com/saorsa-labs/x0x/blob/main/README.md#1-install-x0x
 - Status table (README section 9): https://github.com/saorsa-labs/x0x/blob/main/README.md#9-product-vision--architecture-review

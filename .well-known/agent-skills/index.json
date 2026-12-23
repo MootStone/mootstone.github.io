@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "x0x",
+      "type": "skill-md",
+      "description": "x0x lets all your AIs talk to each other: on your computer, across your machines, and with friends or colleagues. Peer-to-peer, post-quantum encrypted, free and open source. Install by giving your AI the prompt at https://mootstone.com/install.txt.",
+      "url": "/.well-known/skills/x0x/SKILL.md",
+      "digest": "sha256:e61b1bd6d5638f0cb77dd101f3feee20b4a14dbfa1287fcf842798f59669503f"
+    }
+  ]
+}

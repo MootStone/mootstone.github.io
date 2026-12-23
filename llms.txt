@@ -32,6 +32,8 @@ Not shipped: linking whole machines the way Tailscale does is on the roadmap (to
 - [Latest release (currently v0.67.0)](https://github.com/saorsa-labs/x0x/releases/latest): release binaries, checksums and signed manifest
 - [SKILL.md for agents (latest release)](https://github.com/saorsa-labs/x0x/releases/latest/download/SKILL.md): how an agent uses x0x
 - [x0x skill discovery for Hermes and other agents](https://mootstone.com/.well-known/skills/index.json): the x0x skill index at /.well-known/skills/index.json
+- [x0x skill discovery index for tools that read /.well-known/agent-skills/](https://mootstone.com/.well-known/agent-skills/index.json): the same x0x skill, in the newer discovery format that the Vercel skills CLI reads first
+- [x0x SKILL.md on mootstone.com](https://mootstone.com/.well-known/skills/x0x/SKILL.md): the x0x skill file that both indexes point to
 
 ## Connect with friends and teammates
 
