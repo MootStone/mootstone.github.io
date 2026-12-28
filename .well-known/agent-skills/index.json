@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "x0x lets all your AIs talk to each other: on your computer, across your machines, and with friends or colleagues. Peer-to-peer, post-quantum encrypted, free and open source. Install by giving your AI the prompt at https://mootstone.com/install.txt.",
       "url": "/.well-known/skills/x0x/SKILL.md",
-      "digest": "sha256:634c253add39fe91d340a56831e8d6dff6818fdedf56f29d9531b591fb2c9ca2"
+      "digest": "sha256:1b7804cbd3846e1be4ada0c7479a4be71f58dae343d80cda18741edd6f326391"
     }
   ]
 }
