@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch your AIs talk to each other · x0x demo · MootStone</title>
+  <meta name="description" content="Claude Code, Grok 4.7, Antigravity and two local Qwen models exchange work over x0x across three machines to build, review, document and test a Python rate limiter.">
+  <link rel="canonical" href="https://mootstone.com/demo">
+  <meta name="theme-color" content="#172225" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/source-serif-4-latin-600.woff2">
+
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="MootStone">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://mootstone.com/demo">
+  <meta property="og:title" content="Watch your AIs talk to each other · x0x demo">
+  <meta property="og:description" content="Claude Code, Grok 4.7, Antigravity and two local Qwen models exchange work over x0x across three machines to build, review, document and test a Python rate limiter.">
+  <meta property="og:image" content="https://mootstone.com/media/x0x-demo-poster.jpg">
+  <meta property="og:image:secure_url" content="https://mootstone.com/media/x0x-demo-poster.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="A standing stone on a heather moor at sunrise, with the text: 5 AIs. 3 machines. One team. x0x – let all your AIs talk to each other.">
+  <meta property="og:video" content="https://mootstone.com/media/x0x-demo.mp4">
+  <meta property="og:video:url" content="https://mootstone.com/media/x0x-demo.mp4">
+  <meta property="og:video:secure_url" content="https://mootstone.com/media/x0x-demo.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MootStone">
+  <meta name="twitter:title" content="Watch your AIs talk to each other · x0x demo">
+  <meta name="twitter:description" content="Claude Code, Grok 4.7, Antigravity and two local Qwen models exchange work over x0x across three machines to build, review, document and test a Python rate limiter.">
+  <meta name="twitter:image" content="https://mootstone.com/media/x0x-demo-poster.jpg">
+  <meta name="twitter:image:alt" content="A standing stone on a heather moor at sunrise, with the text: 5 AIs. 3 machines. One team. x0x – let all your AIs talk to each other.">
+  <style>
+    @font-face {
+      font-family: "Source Serif 4 MS";
+      src: url("/assets/fonts/source-serif-4-latin-600.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#F7F4EE, #172225);
+      --bg-alt: light-dark(#ECE7DE, #1D2B2E);
+      --surface: light-dark(#FCFBF8, #233337);
+      --surface-hover: light-dark(#EEF3F2, #2A3D42);
+      --heather-bg: light-dark(#DCE5E3, #202E31);
+      --statement-bg: light-dark(#DFECEB, #213336);
+      --scrim: light-dark(#F1F3F0, #182427);
+      --caption-bg: light-dark(#E9EEEC, #1D2A2D);
+      --ink: light-dark(#213034, #F2F1EC);
+      --muted: light-dark(#415358, #C4D2D3);
+      --accent: light-dark(#256265, #8ECAC8);
+      --accent-hi: light-dark(#1A4A4D, #AEE0DE);
+      --btn-bg: light-dark(#245B5E, #8CC7C5);
+      --btn-bg-hover: light-dark(#1B474A, #A6D8D6);
+      --btn-ink: light-dark(#F9F7F3, #162326);
+      --heather: light-dark(#8C4E51, #E3B2A8);
+      --line: light-dark(#D5CFC4, #314448);
+      --line-ui: light-dark(#68787A, #7D979A);
+      --focus-ring: light-dark(#8C4E51, #E3B2A8);
+      --code-bg: light-dark(#E5ECEA, #1F2E31);
+      --code-border: light-dark(#B7C8C5, #405A5F);
+      --code-ink: light-dark(#213034, #EDF2F1);
+      --crest-plate: light-dark(#F5F2EC, #EFECE6);
+      --crest-plate-border: light-dark(#D3CCC0, #405A5F);
+      --shadow-frame-color: light-dark(color-mix(in srgb, #21363A 15%, transparent), color-mix(in srgb, #091012 48%, transparent));
+      --shadow-menu-color: light-dark(color-mix(in srgb, #21363A 18%, transparent), color-mix(in srgb, #091012 42%, transparent));
+      --header-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+      --shadow-frame: 0 20px 48px var(--shadow-frame-color);
+      --shadow-menu: 0 18px 36px var(--shadow-menu-color);
+
+      --font-serif: "Source Serif 4 MS", Georgia, "Times New Roman", serif;
+      --font-serif-italic: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --max: 1140px;
+      --hero-max: 1200px;
+      --pad-x: clamp(20px, 4vw, 36px);
+      --section-y: clamp(68px, 8.5vw, 118px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+      color: var(--accent-hi);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    [id] {
+      scroll-margin-top: 84px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      font-weight: 500;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--code-ink);
+      padding: 0.08em 0.42em;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      z-index: 200;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* Sticky header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-style: normal;
+      letter-spacing: -0.015em;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--crest-plate);
+      border: 1px solid var(--crest-plate-border);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: 8px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--line-ui) 16%, transparent);
+    }
+
+    .desktop-nav a.nav-github {
+      margin-left: 8px;
+      color: var(--ink);
+      border: 1.5px solid var(--line-ui);
+      padding: 7px 14px;
+      font-weight: 600;
+    }
+
+    .desktop-nav a.nav-github:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    /* Mobile navigation (<details> progressive enhancement) */
+    .mobile-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      white-space: nowrap;
+    }
+
+    .mobile-cta:hover {
+      background: var(--btn-bg-hover);
+      color: var(--btn-ink);
+    }
+
+    .mobile-nav {
+      position: static;
+    }
+
+    .mobile-nav summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line-ui);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .mobile-nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-nav summary:hover {
+      border-color: var(--accent);
+    }
+
+    .mobile-nav[open] summary {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .mobile-nav-panel {
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-menu);
+      padding: 12px max(var(--pad-x), calc((100% - var(--max)) / 2 + var(--pad-x))) 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .mobile-nav-panel a:hover {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .mobile-nav-panel a.mobile-github {
+      margin-top: 6px;
+      border: 1.5px solid var(--line-ui);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-controls {
+        display: flex;
+      }
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      margin: 0 0 14px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1,
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-style: normal;
+      margin: 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-intro {
+      margin: 18px 0 0;
+      max-width: 62ch;
+      font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-bg-hover);
+      color: var(--btn-ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--line-ui);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+
+    .band {
+      padding-block: var(--section-y);
+      border-top: 1px solid var(--line);
+    }
+
+    .band-default {
+      background: var(--bg);
+    }
+
+    .band-alt {
+      background: var(--bg-alt);
+    }
+
+
+    .site-footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      padding-block: 30px;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+
+    /* What x0x does page */
+    .page-head { padding-block: clamp(56px, 7vw, 96px) clamp(36px, 5vw, 60px); }
+    .page-head h1 { max-width: 22ch; }
+    .page-lede { margin: 20px 0 0; max-width: 66ch; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.6; color: var(--muted); }
+    .prose { max-width: 72ch; }
+    .prose p { margin: 14px 0 0; }
+    .diff-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .diff-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+    .diff-item p { margin: 10px 0 0; color: var(--muted); }
+    .status-list { margin: 18px 0 0; padding-left: 1.2em; max-width: 72ch; }
+    .status-list li { margin: 6px 0; }
+    .table-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    table.compare { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 0.98rem; line-height: 1.5; }
+    table.compare caption { text-align: left; padding: 16px 18px 0; color: var(--muted); font-size: 0.95rem; }
+    table.compare th, table.compare td { text-align: left; vertical-align: top; padding: 14px 18px; border-top: 1px solid var(--line); }
+    table.compare thead th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); border-top: 0; }
+    table.compare tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .faq { margin: 28px 0 0; max-width: 72ch; }
+    .faq dt { margin-top: 26px; font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+    .faq dd { margin: 8px 0 0; color: var(--ink); }
+    .note { margin-top: 18px; font-size: 0.95rem; color: var(--muted); max-width: 72ch; }
+
+    @media (max-width: 820px) {
+      .header-inner { flex-wrap: wrap; padding-block: 8px; }
+      .desktop-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .desktop-nav a { padding: 8px 8px; }
+    }
+
+
+    /* How x0x works: launch film (click to play, nothing loads until then) */
+    .launch-film { margin: clamp(28px, 3.5vw, 40px) 0 0; max-width: 960px; }
+    .launch-film-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #070b12;
+      box-shadow: var(--shadow-frame);
+    }
+    .launch-film-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .launch-film-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .launch-film-play[hidden] { display: none; }
+    .launch-film-play { place-items: end; justify-content: center; padding: clamp(10px, 2vw, 22px); }
+    .launch-film-play-badge {
+      display: grid;
+      place-items: center;
+      width: clamp(52px, 5.6vw, 68px);
+      height: clamp(52px, 5.6vw, 68px);
+      border-radius: 50%;
+      background: color-mix(in srgb, #0b1418 72%, transparent);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      color: #fff;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+    .launch-film-play-badge svg { width: 42%; height: 42%; margin-left: 6%; }
+    .launch-film-play:hover .launch-film-play-badge { transform: scale(1.06); background: color-mix(in srgb, #0b1418 88%, transparent); }
+    .launch-film-play:focus-visible { outline: none; }
+    .launch-film-play:focus-visible .launch-film-play-badge { outline: 3px solid #fff; outline-offset: 4px; }
+    /* Narrow screens: smaller play button, closer to the bottom edge, clear of the poster lockup text */
+    @media (max-width: 480px) {
+      .launch-film-play { padding-bottom: 2px; }
+      .launch-film-play-badge { width: 46px; height: 46px; }
+    }
+
+    .launch-film-caption {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .launch-film-play-badge { transition: none; }
+      .launch-film-play:hover .launch-film-play-badge { transform: none; }
+    }
+
+
+    .demo-head { padding-bottom: 28px; }
+    .demo-head h1 { max-width: 24ch; }
+    .demo-body { padding-block: 0 clamp(56px, 7vw, 96px); }
+    .demo-frame {
+      max-width: 1040px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .demo-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .demo-note { margin: 12px 0 0; font-size: 0.9375rem; color: var(--muted); }
+    .demo-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 480px) { .demo-frame { border-radius: 10px; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/mootstone-stone.svg" alt="" width="34" height="34">
+        <span>MootStone</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="/#why">Why</a>
+        <a href="/#features">What it does</a>
+        <a href="/what-x0x-does/">What only x0x does</a>
+        <a href="/#start">Get started</a>
+        <a class="nav-github" href="https://github.com/saorsa-labs/x0x">
+          <span>GitHub</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head demo-head band band-default" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">x0x demo</p>
+        <h1 id="page-title">Watch your AIs talk to each other</h1>
+        <p class="page-lede">In this 53-second demo, Claude Code writes a Python token-bucket rate limiter and sends it over x0x to four other AIs on a MacBook, a Mac Studio and a Mac mini. Two local Qwen models review the code for bugs and write the documentation, Antigravity checks security and Grok 4.7 writes tests, then Claude merges their replies and runs the tests, all six of which pass.</p>
+      </div>
+    </section>
+    <section class="demo-body" aria-label="Demo video">
+      <div class="container">
+        <div class="demo-frame">
+          <video controls playsinline preload="metadata" poster="/media/x0x-demo-poster.jpg" width="1920" height="1080" title="x0x demo: five AIs on three machines">
+            <source src="/media/x0x-demo.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="/media/x0x-demo.mp4">Download the video</a>.
+          </video>
+        </div>
+        <p class="demo-note">53 seconds, with captions. No audio.</p>
+        <div class="actions demo-actions">
+          <a class="btn btn-primary" href="/get">Install x0x</a>
+          <a class="btn btn-secondary" href="https://github.com/saorsa-labs/x0x">View x0x on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>MootStone</strong> is a <a href="https://saorsalabs.com/">Saorsa Labs</a> project. <a href="/">Home</a> · <a href="/what-x0x-does/">What only x0x does</a></p>
+      <p>Contact: <a href="mailto:info@mootstone.com">info@mootstone.com</a> · Security: <a href="mailto:security@mootstone.com">security@mootstone.com</a></p>
+      <p>Saorsa Labs Ltd · Registered in Scotland · Company number SC813551</p>
+    </div>
+  </footer>
+  <script data-goatcounter="https://mootstone.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
