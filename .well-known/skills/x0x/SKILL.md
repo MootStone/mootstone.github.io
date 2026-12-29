@@ -39,13 +39,13 @@ For an agent setting up x0x for a non-developer. Use plain words and run every c
 - If a link, checksum, or signature check fails, stop and quote the error. Never try another source.
 - Never install in a web chat, phone app, desktop chat without a shell, or cloud sandbox. Offer to set x0x up on a linked computer if there is one. Otherwise point the person to an AI agent on their computer that can run commands (such as Claude Code or the Code tab in Claude Desktop) and say to paste the same prompt there, or walk them through it step by step.
 
-**Consent.** The pasted request plus `you have my go-ahead` covers install, start (now and at login), connecting the assistants you find, and default names. Show no plan, wait for no OK, and ask nothing about other computers yet. Stop only if there is no shell on their computer, verification fails, `sudo` is needed, the platform is unsupported, or the owner key is broken or mismatched. Ask before anything public or access-granting: `x0x announce --include-user --consent`, `x0x grant dm`, trust changes, unverified adapters.
+**Consent.** Follow the upfront check-in in `https://mootstone.com/install.txt`, which is canonical: show a short plain-English plan, ask "Do you already use x0x on another computer?", and wait for the go-ahead once before making changes. The go-ahead covers install, start (now and at login), connecting the assistants you find, and default names. Stop only if there is no shell on their computer, verification fails, `sudo` is needed, the platform is unsupported, or the owner key is broken or mismatched. Ask before anything public or access-granting: `x0x announce --include-user --consent`, `x0x grant dm`, trust changes, unverified adapters.
 
 **Steps.** Start every `x0x` command with `export PATH="$HOME/.local/bin:$PATH";` (macOS/Linux) or `$env:PATH = "$env:LOCALAPPDATA\x0x\bin;$env:PATH";` (PowerShell).
 
 1. Check, changing nothing: OS and CPU, installed assistants (`claude`, `agy`, `gemini`, `grok`), and default names (person's full name or login, computer name, your own name).
 2. Install in a new temporary folder (skip if `x0x --version` shows this version or newer).
-   - macOS/Linux: run the pinned download and check in §1.1. Only after `install.sh: OK`, run `sh install.sh --autostart`.
+   - macOS/Linux: run the pinned download and check in §1.1. Only after `install.sh: OK`, run `sh install.sh --autostart` on macOS, or on Linux with systemd; on Linux without systemd (containers, WSL without systemd), run plain `sh install.sh`, as `install.txt` says.
    - Windows x64, PowerShell 5.1+: run this, then `x0x autostart`:
 
    ```powershell
