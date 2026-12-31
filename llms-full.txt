@@ -37,7 +37,7 @@ THE HEADLINE
 Plenty of tools do one of the six things below. x0x is the only network we
 know of that combines all six. Each is shipped today.
 
-1. Your agents belong to you
+1. You control the connections
 Each agent has its own ML-DSA-65 key, certified by your owner key, and only
 agents you have certified can join your private Home space. To let someone
 else use one of your agents, you issue a share grant: signed by your owner
